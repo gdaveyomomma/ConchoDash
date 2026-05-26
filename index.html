@@ -1,0 +1,3774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#C1440E"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="description" content="Concho's local delivery service. Order from Jiffy, All American Feed, Family Dollar, Ray's BBQ & more."/>
+<title>Concho Dash – Local Delivery in Concho, AZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rust: #C1440E;
+    --rust-dark: #9B330A;
+    --rust-light: #E8622A;
+    --sand: #F5EDD6;
+    --sand-dark: #E8D9B5;
+    --earth: #3D2B1F;
+    --earth-mid: #6B4C39;
+    --sky: #4A7FA5;
+    --sky-light: #7BAFD4;
+    --sage: #7A9E7E;
+    --cream: #FDFAF3;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(61,43,31,0.18);
+    --shadow-heavy: 0 8px 40px rgba(61,43,31,0.28);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--cream);
+    color: var(--earth);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--earth);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(193,68,14,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,127,165,0.15) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-horizon {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, var(--rust-dark) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .nav {
+    position: relative; z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0.8;
+  }
+
+  .nav-ad-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: #e91e8c;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    animation: navAdPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes navAdPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(233,30,140,0.6); }
+    50% { opacity: 0.75; box-shadow: 0 0 16px 8px rgba(233,30,140,0); }
+  }
+
+  .nav-ad-btn:hover {
+    background: #ff40a8;
+  }
+
+  .hero-content {
+    position: relative; z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px 80px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust-light);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--rust-light);
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 12vw, 96px);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--sand);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title span {
+    color: var(--rust-light);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky-light);
+    margin-bottom: 28px;
+  }
+
+  .hero-tagline {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(245,237,214,0.7);
+    max-width: 440px;
+    line-height: 1.6;
+    margin-bottom: 44px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--rust-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(193,68,14,0.4);
+  }
+
+  .btn-secondary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--sand);
+    border: 2px solid rgba(245,237,214,0.4);
+    padding: 14px 32px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--sand);
+    background: rgba(245,237,214,0.08);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(245,237,214,0.4);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(245,237,214,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 0.9; transform: scaleY(1.1); }
+  }
+
+  /* ── STORES SECTION ── */
+  .section {
+    padding: 80px 24px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    color: var(--earth);
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--earth-mid);
+    max-width: 500px;
+    margin: 16px auto 0;
+    line-height: 1.65;
+  }
+
+  /* Stores Grid */
+  .stores-bg {
+    background: var(--sand);
+  }
+
+  .stores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .store-card {
+    background: var(--cream);
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .store-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+
+  .store-card:hover {
+    border-color: var(--rust);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-heavy);
+  }
+
+  .store-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .store-card.coming-soon {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .store-card.coming-soon:hover {
+    transform: none;
+    border-color: var(--sand-dark);
+    box-shadow: none;
+  }
+
+  .store-card.coming-soon::before {
+    display: none;
+  }
+
+  .store-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .store-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 6px;
+  }
+
+  .store-type {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--earth-mid);
+    margin-bottom: 14px;
+  }
+
+  .store-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: rgba(193,68,14,0.1);
+    color: var(--rust);
+  }
+
+  .store-tag.soon {
+    background: rgba(74,127,165,0.1);
+    color: var(--sky);
+  }
+
+  .store-tag.sponsored {
+    background: rgba(233,30,140,0.12);
+    color: #e91e8c;
+    animation: sponsoredPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes sponsoredPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .store-card.sponsored-card {
+    border-color: #e91e8c;
+    order: -1;
+  }
+
+  .store-card.sponsored-card::before {
+    background: #e91e8c;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-bg {
+    background: var(--earth);
+  }
+
+  .how-bg .section-title {
+    color: var(--sand);
+  }
+
+  .how-bg .section-desc {
+    color: rgba(245,237,214,0.6);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .step {
+    background: rgba(245,237,214,0.04);
+    border: 1px solid rgba(245,237,214,0.1);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    font-weight: 900;
+    color: rgba(193,68,14,0.25);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .step-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,237,214,0.55);
+    line-height: 1.55;
+  }
+
+  /* ── ORDER FORM ── */
+  .form-bg {
+    background: var(--cream);
+  }
+
+  .order-form-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    padding: 48px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 600px) {
+    .order-form-wrap { padding: 32px 20px; }
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 6px;
+  }
+
+  .form-sub {
+    font-size: 14px;
+    color: var(--earth-mid);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+
+  .store-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .store-btn {
+    padding: 12px 10px;
+    border: 1.5px solid var(--sand-dark);
+    background: var(--cream);
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--earth-mid);
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .store-btn:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  .store-btn.active {
+    border-color: var(--rust);
+    background: rgba(193,68,14,0.06);
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  .store-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .form-field {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--earth-mid);
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--sand-dark);
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--earth);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--rust);
+    background: var(--white);
+  }
+
+  textarea.form-input {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.5;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 500px) {
+    .form-row { grid-template-columns: 1fr; }
+    .store-selector { grid-template-columns: 1fr 1fr; }
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: var(--earth-mid);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    background: var(--rust-light);
+    box-shadow: 0 6px 20px rgba(193,68,14,0.35);
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .consent-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .consent-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--rust);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .consent-text {
+    font-size: 13px;
+    color: var(--earth-mid);
+    line-height: 1.5;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .success-msg.show { display: block; }
+
+  .success-icon { font-size: 56px; margin-bottom: 16px; }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 12px;
+  }
+
+  .success-text {
+    font-size: 16px;
+    color: var(--earth-mid);
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  /* ── INVEST SECTION ── */
+  .invest-bg {
+    background: linear-gradient(135deg, var(--sky) 0%, #2C5F7A 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .invest-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0l28-28v2L54 40h-2zm4 0l24-24v2L58 40h-2zm4 0l20-20v2L62 40h-2zm4 0l16-16v2L66 40h-2zm4 0l12-12v2L70 40h-2zm4 0l8-8v2l-6 6h-2zm4 0l4-4v2l-2 2h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .invest-bg .section-title { color: var(--white); }
+  .invest-bg .section-eyebrow { color: rgba(255,255,255,0.7); }
+  .invest-bg .section-desc { color: rgba(255,255,255,0.7); }
+
+  .invest-card {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 40px 36px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+  }
+
+  .invest-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 28px 0;
+  }
+
+  .invest-stat {
+    background: rgba(255,255,255,0.08);
+    padding: 20px 12px;
+    text-align: center;
+  }
+
+  .invest-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+    display: block;
+  }
+
+  .invest-stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  .invest-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+
+  .invest-features li {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .invest-features li:last-child { border-bottom: none; }
+
+  .invest-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--white);
+    color: var(--sky);
+    border: none;
+    padding: 16px 40px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .invest-btn:hover {
+    background: var(--sand);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--earth);
+    padding: 48px 24px 32px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(245,237,214,0.4);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(245,237,214,0.55);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--sand); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(245,237,214,0.25);
+  }
+
+  /* ── MODAL (Invest) ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(61,43,31,0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border-radius: 4px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 48px 40px;
+    position: relative;
+    box-shadow: var(--shadow-heavy);
+  }
+
+  @media (max-width: 500px) {
+    .modal { padding: 32px 20px; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--earth-mid);
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover { background: var(--sand); }
+
+  .modal-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .modal-body {
+    font-size: 15px;
+    color: var(--earth-mid);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .modal-body p { margin-bottom: 14px; }
+
+  .modal-cta-box {
+    background: var(--sand);
+    border-left: 4px solid var(--sky);
+    padding: 20px 22px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .modal-cta-box p {
+    font-size: 15px;
+    color: var(--earth);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .modal-cta-box strong { color: var(--sky); }
+
+  .modal-contact-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--sky);
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+
+  .modal-contact-btn:hover {
+    background: #3A6A8A;
+    transform: translateY(-1px);
+  }
+
+  /* ── PROMO BANNER ── */
+  .promo-bar {
+    background: var(--rust);
+    padding: 12px 24px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .promo-bar span { opacity: 0.75; }
+
+  /* ── PWA INSTALL PROMPT ── */
+  .pwa-banner {
+    display: none;
+    position: fixed;
+    bottom: 16px; left: 16px; right: 16px;
+    background: var(--earth);
+    color: var(--sand);
+    padding: 16px 20px;
+    border-radius: 4px;
+    z-index: 900;
+    box-shadow: var(--shadow-heavy);
+    align-items: center;
+    gap: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .pwa-banner.visible { display: flex; }
+
+  .pwa-banner-text { flex: 1; font-size: 14px; line-height: 1.4; }
+
+  .pwa-banner-text strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .pwa-install-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .pwa-install-btn:hover { background: var(--rust-light); }
+
+  .pwa-dismiss {
+    background: none;
+    border: none;
+    color: rgba(245,237,214,0.5);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s;
+  }
+
+  .pwa-dismiss:hover { color: var(--sand); }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--sand-dark), transparent);
+    margin: 0 auto;
+    max-width: 400px;
+  }
+
+  /* ── HIRING BANNER ── */
+  .hiring-banner {
+    background: #2d2d2d;
+    padding: 12px 24px;
+    text-align: center;
+    border-bottom: 2px solid var(--rust);
+  }
+
+  .hiring-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hiring-badge {
+    background: var(--rust);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .hiring-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .hiring-text span {
+    color: var(--sand);
+  }
+
+  .hiring-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--earth);
+    background: var(--sand);
+    padding: 6px 14px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .hiring-link:hover {
+    background: var(--white);
+  }
+
+  /* ── ADVERTISE SECTION ── */
+  .advertise-bg {
+    background: var(--earth);
+    padding: 64px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .advertise-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(193,68,14,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .advertise-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .advertise-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust-light);
+    margin-bottom: 12px;
+  }
+
+  .advertise-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--sand);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .advertise-title em {
+    color: var(--rust-light);
+    font-style: italic;
+  }
+
+  .advertise-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,237,214,0.65);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .advertise-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .advertise-card {
+    background: rgba(245,237,214,0.05);
+    border: 1px solid rgba(245,237,214,0.12);
+    border-radius: 4px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .advertise-card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .advertise-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 6px;
+  }
+
+  .advertise-card-desc {
+    font-size: 13px;
+    color: rgba(245,237,214,0.5);
+    line-height: 1.5;
+  }
+
+  .advertise-cta-box {
+    background: rgba(193,68,14,0.15);
+    border: 1px solid rgba(193,68,14,0.3);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+
+  .advertise-cta-box p {
+    font-size: 16px;
+    color: rgba(245,237,214,0.8);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .advertise-cta-box strong {
+    color: var(--sand);
+  }
+
+  .advertise-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .advertise-btn:hover {
+    background: var(--rust-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(193,68,14,0.4);
+  }
+
+  .advertise-note {
+    font-size: 13px;
+    color: rgba(245,237,214,0.35);
+    margin-top: 16px;
+  }
+
+  /* ── AFFILIATE SECTION ── */
+  .affiliate-bg {
+    background: var(--sand);
+    padding: 64px 24px;
+  }
+
+  .affiliate-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .affiliate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .affiliate-card {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .affiliate-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+
+  .affiliate-card:hover {
+    box-shadow: var(--shadow-heavy);
+    transform: translateY(-4px);
+    border-color: var(--rust);
+  }
+
+  .affiliate-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .affiliate-card-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(193,68,14,0.1);
+    color: var(--rust);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  .affiliate-card-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .affiliate-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 8px;
+  }
+
+  .affiliate-card-desc {
+    font-size: 13px;
+    color: var(--earth-mid);
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .affiliate-link {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .affiliate-link:hover {
+    background: var(--rust-light);
+    transform: translateY(-1px);
+  }
+
+  .affiliate-disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--earth-mid);
+    margin-top: 28px;
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  /* ── FLASH AD BAR ── */
+  .flash-ad-bar {
+    background: #1a0a12;
+    padding: 14px 24px;
+    text-align: center;
+    border-top: 2px solid #e91e8c;
+    border-bottom: 2px solid #e91e8c;
+  }
+
+  .flash-ad-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff40a8;
+    text-decoration: none;
+    animation: flashText 1.4s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes flashText {
+    0%, 100% { opacity: 1; color: #ff40a8; }
+    50% { opacity: 0.4; color: #ffaadd; }
+  }
+
+  /* ── REFERRAL SECTION ── */
+  .referral-bg {
+    background: var(--earth);
+  }
+
+  .referral-bg .section-title { color: var(--sand); }
+  .referral-bg .section-eyebrow { color: var(--rust-light); }
+  .referral-bg .section-desc { color: rgba(245,237,214,0.6); }
+
+  .referral-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .referral-card {
+    background: rgba(245,237,214,0.05);
+    border: 1px solid rgba(245,237,214,0.12);
+    border-radius: 4px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .referral-card:hover {
+    background: rgba(245,237,214,0.09);
+    border-color: var(--rust);
+    transform: translateY(-3px);
+  }
+
+  .referral-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .referral-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .referral-desc {
+    font-size: 12px;
+    color: rgba(245,237,214,0.55);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .referral-btn {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .referral-btn:hover {
+    background: var(--rust-light);
+    transform: translateY(-1px);
+  }
+
+  /* ── MEMBERSHIP SECTION ── */
+  .membership-bg {
+    background: var(--earth);
+    padding: 80px 24px;
+  }
+
+  .membership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .membership-card {
+    background: rgba(245,237,214,0.05);
+    border: 2px solid var(--rust);
+    border-radius: 6px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+  }
+
+  .membership-card-alt {
+    border-color: var(--sky);
+  }
+
+  .membership-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--rust);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .membership-icon {
+    font-size: 44px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .membership-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+
+  .membership-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--rust-light);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .membership-price span {
+    font-size: 20px;
+    color: rgba(245,237,214,0.5);
+  }
+
+  .membership-perks {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+
+  .membership-perks li {
+    font-size: 14px;
+    color: rgba(245,237,214,0.8);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(245,237,214,0.08);
+    line-height: 1.4;
+  }
+
+  .membership-perks li:last-child { border-bottom: none; }
+
+  .membership-btn {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    padding: 15px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .membership-btn:hover {
+    background: var(--rust-light);
+    transform: translateY(-2px);
+  }
+
+  .membership-btn-alt {
+    background: var(--sky);
+  }
+
+  .membership-btn-alt:hover {
+    background: var(--sky-light);
+  }
+
+  /* ── NEWS SECTION ── */
+  .news-bg {
+    background: var(--sand);
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .news-card {
+    background: var(--cream);
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    padding: 24px 22px;
+    position: relative;
+  }
+
+  .news-card-featured {
+    border-color: var(--rust);
+    border-width: 2px;
+  }
+
+  .news-card-placeholder {
+    border-style: dashed;
+    text-align: center;
+  }
+
+  .news-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+
+  .news-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .news-body {
+    font-size: 14px;
+    color: var(--earth-mid);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .news-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rust);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TIP JAR ── */
+  .tipjar-bg {
+    background: var(--cream);
+    padding: 48px 24px;
+    text-align: center;
+    border-top: 3px solid var(--sand-dark);
+  }
+
+  .tipjar-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .tipjar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 10px;
+  }
+
+  .tipjar-desc {
+    font-size: 15px;
+    color: var(--earth-mid);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tipjar-btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .tipjar-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 13px 24px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .tipjar-btn:hover { transform: translateY(-2px); }
+
+  .tipjar-btn-cash {
+    background: #00D632;
+    color: var(--white);
+  }
+
+  .tipjar-btn-venmo {
+    background: #3D95CE;
+    color: var(--white);
+  }
+
+  .tipjar-btn-paypal {
+    background: #003087;
+    color: var(--white);
+  }
+
+  .tipjar-note {
+    font-size: 12px;
+    color: var(--earth-mid);
+    font-style: italic;
+  }
+
+  /* ── MARKETPLACE ── */
+  .marketplace-bg {
+    background: var(--cream);
+    padding: 64px 24px;
+  }
+
+  .marketplace-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .marketplace-how {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    padding: 32px 28px;
+    margin-bottom: 28px;
+  }
+
+  .marketplace-how-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 16px;
+  }
+
+  .marketplace-steps {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+
+  .marketplace-steps li {
+    font-size: 15px;
+    color: var(--earth-mid);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--sand-dark);
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+  }
+
+  .marketplace-steps li:last-child { border-bottom: none; }
+
+  .marketplace-steps li strong { color: var(--earth); }
+
+  .marketplace-cta {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: var(--white);
+    padding: 16px;
+    border-radius: 3px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .marketplace-cta:hover {
+    background: var(--rust-light);
+    transform: translateY(-2px);
+  }
+
+  .marketplace-note {
+    font-size: 12px;
+    color: var(--earth-mid);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .marketplace-listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .listing-placeholder {
+    background: var(--sand);
+    border: 2px dashed var(--sand-dark);
+    border-radius: 4px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .listing-placeholder-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+
+  .listing-placeholder-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--earth-mid);
+  }
+
+  /* ── CLASSIFIEDS ── */
+  .classifieds-bg {
+    background: var(--earth);
+    padding: 64px 24px;
+  }
+
+  .classifieds-bg .section-title { color: var(--sand); }
+  .classifieds-bg .section-eyebrow { color: var(--rust-light); }
+  .classifieds-bg .section-desc { color: rgba(245,237,214,0.65); }
+
+  .classifieds-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .classifieds-how {
+    background: rgba(245,237,214,0.06);
+    border: 1px solid rgba(245,237,214,0.15);
+    border-radius: 4px;
+    padding: 32px 28px;
+    margin-bottom: 28px;
+  }
+
+  .classifieds-how-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 16px;
+  }
+
+  .classifieds-steps {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+
+  .classifieds-steps li {
+    font-size: 15px;
+    color: rgba(245,237,214,0.7);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(245,237,214,0.1);
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+  }
+
+  .classifieds-steps li:last-child { border-bottom: none; }
+  .classifieds-steps li strong { color: var(--sand); }
+
+  .classifieds-cta {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--sky);
+    color: var(--white);
+    padding: 16px;
+    border-radius: 3px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .classifieds-cta:hover {
+    background: var(--sky-light);
+    transform: translateY(-2px);
+  }
+
+  .classifieds-listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .classified-placeholder {
+    background: rgba(245,237,214,0.04);
+    border: 2px dashed rgba(245,237,214,0.2);
+    border-radius: 4px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .classified-placeholder-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+
+  .classified-placeholder-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245,237,214,0.4);
+  }
+
+  /* ── MESSAGE BOARDS ── */
+  .board-form-wrap {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .board-form-dark {
+    background: rgba(245,237,214,0.05);
+    border: 1px solid rgba(245,237,214,0.15);
+  }
+
+  .board-form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 18px;
+  }
+
+  .board-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 500px) {
+    .board-field-row { grid-template-columns: 1fr; }
+  }
+
+  .board-field { margin-bottom: 14px; }
+
+  .board-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--earth-mid);
+    margin-bottom: 6px;
+  }
+
+  .board-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--sand-dark);
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--earth);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .board-input:focus { border-color: var(--rust); background: var(--white); }
+
+  .board-input-dark {
+    background: rgba(245,237,214,0.08);
+    border-color: rgba(245,237,214,0.2);
+    color: var(--sand);
+  }
+
+  .board-input-dark:focus {
+    border-color: var(--sky);
+    background: rgba(245,237,214,0.12);
+  }
+
+  .board-input-dark::placeholder { color: rgba(245,237,214,0.3); }
+
+  textarea.board-input { resize: vertical; line-height: 1.5; }
+
+  .board-submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .board-submit-btn:hover { background: var(--rust-light); transform: translateY(-1px); }
+
+  .board-submit-blue { background: var(--sky); }
+  .board-submit-blue:hover { background: var(--sky-light); }
+
+  .board-note {
+    font-size: 11px;
+    color: var(--earth-mid);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .board-listings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 700px;
+    margin: 0 auto 14px;
+  }
+
+  .board-listings-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--earth);
+  }
+
+  .board-refresh-btn {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rust);
+    background: none;
+    border: 1px solid var(--rust);
+    padding: 6px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .board-refresh-btn:hover { background: var(--rust); color: var(--white); }
+
+  .board-listings {
+    max-width: 700px;
+    margin: 0 auto 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .board-post {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-left: 4px solid var(--rust);
+    border-radius: 3px;
+    padding: 16px 18px;
+  }
+
+  .board-post-dark {
+    background: rgba(245,237,214,0.05);
+    border-color: rgba(245,237,214,0.15);
+    border-left-color: var(--sky);
+  }
+
+  .board-post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .board-post-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--earth);
+  }
+
+  .board-post-name-dark { color: var(--sand); }
+
+  .board-post-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(193,68,14,0.1);
+    color: var(--rust);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .board-post-tag-blue {
+    background: rgba(74,127,165,0.15);
+    color: var(--sky-light);
+  }
+
+  .board-post-item {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--earth);
+    margin-bottom: 4px;
+  }
+
+  .board-post-item-dark { color: var(--sand); }
+
+  .board-post-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--rust);
+    margin-bottom: 6px;
+  }
+
+  .board-post-desc {
+    font-size: 13px;
+    color: var(--earth-mid);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .board-post-desc-dark { color: rgba(245,237,214,0.55); }
+
+  .board-post-contact {
+    font-size: 12px;
+    color: var(--sky);
+    font-weight: 600;
+  }
+
+  .board-post-date {
+    font-size: 11px;
+    color: rgba(0,0,0,0.3);
+    margin-top: 6px;
+  }
+
+  .board-post-date-dark { color: rgba(245,237,214,0.25); }
+
+  .board-loading {
+    text-align: center;
+    padding: 32px;
+    color: var(--earth-mid);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .board-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--earth-mid);
+    font-size: 15px;
+  }
+
+  .board-empty-icon { font-size: 40px; margin-bottom: 10px; display: block; }
+
+  /* ── CONCHO DATING ── */
+  .dating-bg {
+    background: linear-gradient(135deg, #1a0a12 0%, #2d1020 100%);
+    padding: 64px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dating-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(233,30,140,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .dating-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .dating-form-wrap {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(233,30,140,0.3);
+    border-radius: 4px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+  }
+
+  .dating-form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ff70c0;
+    margin-bottom: 18px;
+  }
+
+  .dating-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid rgba(233,30,140,0.3);
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--sand);
+    background: rgba(255,255,255,0.06);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    margin-bottom: 14px;
+  }
+
+  .dating-input:focus {
+    border-color: #e91e8c;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .dating-input::placeholder { color: rgba(245,237,214,0.3); }
+
+  .dating-submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #e91e8c;
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .dating-submit-btn:hover {
+    background: #ff40a8;
+    transform: translateY(-1px);
+  }
+
+  .dating-post {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(233,30,140,0.2);
+    border-left: 4px solid #e91e8c;
+    border-radius: 3px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .dating-post-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #ff70c0;
+    margin-bottom: 4px;
+  }
+
+  .dating-post-details {
+    font-size: 13px;
+    color: rgba(245,237,214,0.6);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .dating-post-bio {
+    font-size: 14px;
+    color: rgba(245,237,214,0.8);
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+
+  .dating-post-contact {
+    font-size: 12px;
+    color: #e91e8c;
+    font-weight: 600;
+  }
+
+  .dating-post-date {
+    font-size: 11px;
+    color: rgba(245,237,214,0.2);
+    margin-top: 6px;
+  }
+
+  /* ── NAV COMMUNITY BAR ── */
+  .nav-community-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px 14px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav-community-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245,237,214,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+
+  .nav-community-link:hover {
+    color: var(--sand);
+    background: rgba(245,237,214,0.1);
+  }
+
+  .nav-community-dot {
+    color: rgba(245,237,214,0.25);
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Hiring Banner -->
+<div class="hiring-banner">
+  <div class="hiring-inner">
+    <div class="hiring-badge">🚗 We're Hiring!</div>
+    <div class="hiring-text">Now Hiring <span>Delivery Drivers</span> in Concho, AZ!</div>
+    <a href="sms:+14802017275?body=Hi! I'm interested in becoming a delivery driver for Concho Dash!" class="hiring-link">Apply Now →</a>
+  </div>
+</div>
+
+<!-- Promo Bar -->
+<div class="promo-bar">
+  🤠 Refer a neighbor — earn <strong>$2 credit</strong> toward your next delivery! &nbsp;|&nbsp; 📱 <strong>Text your order to: 480-201-7275 NOW!</strong>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-texture"></div>
+  <div class="hero-horizon"></div>
+
+  <nav class="nav">
+    <div class="nav-logo">Concho Dash</div>
+    <a href="sms:+14802017275?body=Hi! I am interested in placing an ad on Concho Dash!" class="nav-ad-btn">📣 Place Your Ad Here</a>
+  </nav>
+  <div class="nav-community-bar">
+    <a href="#news" class="nav-community-link">🗞️ News</a>
+    <span class="nav-community-dot">·</span>
+    <a href="#marketplace" class="nav-community-link">🛍️ Marketplace</a>
+    <span class="nav-community-dot">·</span>
+    <a href="#classifieds" class="nav-community-link">📋 Classifieds</a>
+    <span class="nav-community-dot">·</span>
+    <a href="#dating" class="nav-community-link">💕 Dating</a>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Concho, Arizona</div>
+    <h1 class="hero-title">Your<br/><span>Town,</span><br/>Delivered.</h1>
+    <div class="hero-subtitle">Local Delivery, Rideshare &amp; Services!</div>
+    <p class="hero-tagline">Concho's one-stop local service — from grocery runs and store pickups delivered straight to your door, to affordable rides anywhere in town. Our talented local residents bring you trusted services, and a brand-new Ghost Kitchen is on the way!</p>
+    <div class="hero-cta">
+      <a href="#order" class="btn-primary">Place an Order →</a>
+      <a href="#stores" class="btn-secondary">See Stores</a>
+    </div>
+    <p style="margin-top:24px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--sand);">
+      📱 Text Your Order Now: <a href="sms:+14802017275" style="color:var(--rust-light);text-decoration:none;">480-201-7275</a>
+    </p>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- STORES -->
+<section class="section stores-bg" id="stores">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Concho Locations</div>
+    <h2 class="section-title">Where We <em>Shop</em></h2>
+    <p class="section-desc">Select from these Concho businesses when placing your order.</p>
+    <a href="sms:+14802017275" style="display:inline-block;margin-top:16px;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust);text-decoration:none;">
+      📱 Text Your Order: 480-201-7275 NOW!
+    </a>
+  </div>
+  <div class="stores-grid fade-in">
+
+    <div class="store-card sponsored-card">
+      <span class="store-icon">📣</span>
+      <div class="store-name">Your Business Here</div>
+      <div class="store-type">Sponsor this slot and get your business seen by every Concho Dash customer!</div>
+      <span class="store-tag sponsored">⭐ Sponsored Slot — Available</span>
+      <br/>
+      <a href="sms:+14802017275?body=Hi! I am interested in sponsoring a featured store slot on Concho Dash!" style="display:inline-block;margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:#e91e8c;color:white;padding:8px 16px;border-radius:2px;text-decoration:none;">Text to Sponsor →</a>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Jiffy Gas Station')">
+      <span class="store-icon">⛽</span>
+      <div class="store-name">Jiffy Gas Station</div>
+      <div class="store-type">Fuel, snacks, drinks & convenience items</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('All American Feed Store')">
+      <span class="store-icon">🌾</span>
+      <div class="store-name">All American Feed Store</div>
+      <div class="store-type">Feed, livestock supplies & ranch goods</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Family Dollar')">
+      <span class="store-icon">🛒</span>
+      <div class="store-name">Family Dollar</div>
+      <div class="store-type">Household essentials, groceries & more</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Ray\'s Barbecue')">
+      <span class="store-icon">🍖</span>
+      <div class="store-name">Ray's Barbecue</div>
+      <div class="store-type">Smoked meats, sides & local favorites</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Scrub Hub Laundromat')">
+      <span class="store-icon">👕</span>
+      <div class="store-name">Scrub Hub Laundromat</div>
+      <div class="store-type">Wash, dry & fold pickup & delivery</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Blessed Sacrament Coffee Shop')">
+      <span class="store-icon">☕</span>
+      <div class="store-name">Blessed Sacrament Coffee Shop</div>
+      <div class="store-type">Coffee, drinks & light bites</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Brandon's Trash Removal Service')">
+      <span class="store-icon">🗑️</span>
+      <div class="store-name">Brandon's Trash Removal</div>
+      <div class="store-type">Junk removal, trash hauling & cleanup</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Local Ride Service')">
+      <span class="store-icon">🚗</span>
+      <div class="store-name">Concho Dash Rides</div>
+      <div class="store-type">Local rides around Concho — your own Uber & Lyft alternative</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Concho Post Office')">
+      <span class="store-icon">📬</span>
+      <div class="store-name">Concho Post Office</div>
+      <div class="store-type">Mail pickup, package drop-off & postal services</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Mellon Center')">
+      <span class="store-icon">🏛️</span>
+      <div class="store-name">Mellon Center</div>
+      <div class="store-type">Community events, pickups & local services</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Stash and Dash Storage')">
+      <span class="store-icon">📦</span>
+      <div class="store-name">Stash and Dash Storage</div>
+      <div class="store-type">Storage unit access, drop-off & retrieval services</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card" onclick="selectStoreAndScroll('Local Churches')">
+      <span class="store-icon">⛪</span>
+      <div class="store-name">Local Churches</div>
+      <div class="store-type">Donations, supply pickups & errand services for local Concho churches</div>
+      <span class="store-tag">Available Now</span>
+    </div>
+
+    <div class="store-card coming-soon">
+      <span class="store-icon">🏪</span>
+      <div class="store-name">Dollar General Market</div>
+      <div class="store-type">Groceries, produce & everyday essentials</div>
+      <span class="store-tag soon">Coming Soon</span>
+    </div>
+
+    <div class="store-card coming-soon">
+      <span class="store-icon">👻</span>
+      <div class="store-name">Ghost Kitchen</div>
+      <div class="store-type">Local chef's menu — details coming soon!</div>
+      <span class="store-tag soon">Coming Soon</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<!-- AD BANNER BEFORE HOW IT WORKS -->
+<div class="flash-ad-bar">
+  <a href="sms:+14802017275?body=Hi! I am interested in placing an ad on Concho Dash!" class="flash-ad-link">
+    📣 Place Your Ad Here — Reach Every Customer in Concho! 📣
+  </a>
+</div>
+
+<section class="section how-bg">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow" style="color:rgba(232,98,42,0.8)">Simple as 1-2-3</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-desc">No app needed. No complicated checkout. Just fill out a form and we handle the rest.</p>
+  </div>
+  <p style="text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--rust-light);margin-bottom:36px;position:relative;z-index:2;">
+    📱 Text Your Order To: <a href="sms:+14802017275" style="color:var(--sand);text-decoration:none;">480-201-7275</a> NOW!
+  </p>
+  <div class="steps fade-in">
+    <div class="step">
+      <div class="step-num">01</div>
+      <span class="step-icon">📋</span>
+      <div class="step-title">Place Your Order</div>
+      <p class="step-desc">Fill out the simple order form with your name, phone, address, and what you need.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <span class="step-icon">📱</span>
+      <div class="step-title">We Text You Back</div>
+      <p class="step-desc">We'll confirm your order details, arrange payment, and give you an estimated arrival time.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <span class="step-icon">🚗</span>
+      <div class="step-title">We Deliver</div>
+      <p class="step-desc">Sit back and relax. Your items are on the way — right to your door in Concho.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <span class="step-icon">🎉</span>
+      <div class="step-title">Earn Rewards</div>
+      <p class="step-desc">Refer neighbors and earn credits. Watch for special deals and promos by text!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="section form-bg" id="order">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Ready to Order?</div>
+    <h2 class="section-title">Place Your <em>Request</em></h2>
+    <p class="section-desc">Tell us what you need and we'll be in touch within minutes.</p>
+  </div>
+
+  <div class="order-form-wrap fade-in">
+
+    <div id="formView">
+      <div class="form-title">New Order</div>
+      <p class="form-sub">Select a store, then describe what you need. We'll text you to confirm & arrange delivery!</p>
+
+      <p class="form-label">Choose Your Store</p>
+      <div class="store-selector">
+        <button class="store-btn" onclick="selectStore(this,'Jiffy Gas Station')">⛽ Jiffy Gas Station</button>
+        <button class="store-btn" onclick="selectStore(this,'All American Feed Store')">🌾 All American Feed</button>
+        <button class="store-btn" onclick="selectStore(this,'Family Dollar')">🛒 Family Dollar</button>
+        <button class="store-btn" onclick="selectStore(this,'Ray\'s Barbecue')">🍖 Ray's Barbecue</button>
+        <button class="store-btn" onclick="selectStore(this,'Scrub Hub Laundromat')">👕 Scrub Hub</button>
+        <button class="store-btn" onclick="selectStore(this,'Blessed Sacrament Coffee Shop')">☕ Blessed Sacrament</button>
+        <button class="store-btn" onclick="selectStore(this,'Brandon's Trash Removal Service')">🗑️ Brandon's Trash</button>
+        <button class="store-btn" onclick="selectStore(this,'Local Ride Service')">🚗 Concho Dash Rides</button>
+        <button class="store-btn" onclick="selectStore(this,'Concho Post Office')">📬 Post Office</button>
+        <button class="store-btn" onclick="selectStore(this,'Mellon Center')">🏛️ Mellon Center</button>
+        <button class="store-btn" onclick="selectStore(this,'Stash and Dash Storage')">📦 Stash & Dash</button>
+        <button class="store-btn" onclick="selectStore(this,'Local Churches')">⛪ Local Churches</button>
+        <button class="store-btn disabled" title="Coming Soon">🏪 DG Market*</button>
+        <button class="store-btn disabled" title="Coming Soon">👻 Ghost Kitchen*</button>
+      </div>
+      <p class="form-note">* Coming soon — not yet available for orders.</p>
+
+      <div class="form-field" style="margin-top:24px">
+        <label class="form-label" for="items">Items / Service Requested *</label>
+        <textarea class="form-input" id="items" placeholder="e.g. 2 bags of ice, a 12-pack of Coke, chips — OR — wash & fold laundry pickup..." required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label" for="fname">First Name *</label>
+          <input class="form-input" type="text" id="fname" placeholder="Jane" required/>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lname">Last Name *</label>
+          <input class="form-input" type="text" id="lname" placeholder="Smith" required/>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="phone">Phone Number *</label>
+        <input class="form-input" type="tel" id="phone" placeholder="(928) 555-0100" required/>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="address">Delivery Address *</label>
+        <input class="form-input" type="text" id="address" placeholder="123 Main St, Concho, AZ 85924" required/>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="notes">Special Notes (optional)</label>
+        <input class="form-input" type="text" id="notes" placeholder="Leave at front door, call when close, etc."/>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="referral">Referred by someone? (optional)</label>
+        <input class="form-input" type="text" id="referral" placeholder="Their name or phone number"/>
+      </div>
+
+      <div class="consent-row">
+        <input type="checkbox" id="smsConsent"/>
+        <label class="consent-text" for="smsConsent">
+          I agree to receive text messages from Concho Dash for order updates, confirmations, and occasional promotions. Message & data rates may apply. Reply STOP to opt out.
+        </label>
+      </div>
+
+      <p style="text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--earth-mid);margin-bottom:14px;">
+        📱 Or text your order directly: <a href="sms:+14802017275" style="color:var(--rust);text-decoration:none;font-weight:800;">480-201-7275</a> NOW!
+      </p>
+      <button class="submit-btn" id="submitBtn" onclick="submitOrder()" disabled>
+        Send My Order Request →
+      </button>
+
+      <p style="text-align:center;font-size:12px;color:var(--earth-mid);margin-top:12px;">
+        🔒 Your info is never sold or shared. We only use it to fulfill your order and send you deals.
+      </p>
+    </div>
+
+    <!-- Success State -->
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">🤠</div>
+      <div class="success-title">Order Sent!</div>
+      <p class="success-text">We got your request and will text you shortly to confirm items, arrange payment, and schedule delivery. Welcome to Concho Dash!</p>
+      <br/>
+      <button class="btn-primary" onclick="resetForm()" style="width:100%;padding:16px;font-family:'Barlow Condensed';font-size:16px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border-radius:3px;">
+        Place Another Order
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- AD BANNER BEFORE INVEST -->
+<div class="flash-ad-bar">
+  <a href="sms:+14802017275?body=Hi! I am interested in placing an ad on Concho Dash!" class="flash-ad-link">
+    📣 Place Your Ad Here — Reach Every Customer in Concho! 📣
+  </a>
+</div>
+
+<!-- INVEST SECTION -->
+<section class="section invest-bg" id="invest">
+  <div class="section-header fade-in" style="position:relative;z-index:2">
+    <div class="section-eyebrow">Financial Advisory</div>
+    <h2 class="section-title">Grow Your <em style="color:#7BAFD4">Money</em></h2>
+    <p class="section-desc">Local delivery isn't the only thing we're good at. Book a one-on-one financial consultation today.</p>
+  </div>
+
+  <div class="invest-card fade-in">
+    <p style="font-size:15px;color:rgba(255,255,255,0.8);line-height:1.65;margin-bottom:4px;">
+      Proven investment strategies, personalized financial guidance, and passive income planning — available right here in Arizona.
+    </p>
+
+    <div class="invest-stats">
+      <div class="invest-stat">
+        <span class="invest-stat-num">10+</span>
+        <div class="invest-stat-label">Years Experience</div>
+      </div>
+      <div class="invest-stat">
+        <span class="invest-stat-num">100%</span>
+        <div class="invest-stat-label">Local & Personal</div>
+      </div>
+      <div class="invest-stat">
+        <span class="invest-stat-num">1:1</span>
+        <div class="invest-stat-label">Consultations</div>
+      </div>
+    </div>
+
+    <ul class="invest-features">
+      <li>📈 Investment portfolio strategy & review</li>
+      <li>💵 Passive income planning & automation</li>
+      <li>🏡 Real estate & asset allocation guidance</li>
+      <li>📱 Mobile-friendly — consult by phone or in person</li>
+      <li>💼 Flat-fee consulting, no hidden commissions</li>
+    </ul>
+
+    <button class="invest-btn" onclick="openInvestModal()">Book a Free Intro Call →</button>
+  </div>
+</section>
+
+<!-- AD BANNER AFTER INVEST -->
+<div class="flash-ad-bar">
+  <a href="sms:+14802017275?body=Hi! I am interested in placing an ad on Concho Dash!" class="flash-ad-link">
+    📣 Place Your Ad Here — Reach Every Customer in Concho! 📣
+  </a>
+</div>
+
+<!-- AFFILIATE / REFERRAL ADS -->
+<section class="affiliate-bg">
+  <div class="affiliate-inner">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Recommended by Concho Dash</div>
+      <h2 class="section-title">Deals & <em>Recommendations</em></h2>
+      <p class="section-desc">Trusted products and services we recommend — some links may earn us a small commission at no extra cost to you.</p>
+    </div>
+
+    <div class="affiliate-grid fade-in">
+
+      <!-- Water Delivery -->
+      <div class="affiliate-card">
+        <span class="affiliate-card-badge">💧 Popular</span>
+        <span class="affiliate-card-icon">🚰</span>
+        <div class="affiliate-card-title">Water Delivery</div>
+        <p class="affiliate-card-desc">Need fresh water delivered right to your door in Concho? We deliver! Text us your order and we'll take care of the rest.</p>
+        <a href="sms:+14802017275?body=Hi! I'd like to order water delivery please!" class="affiliate-link">Order Now →</a>
+      </div>
+
+      <!-- Septic System -->
+      <div class="affiliate-card">
+        <span class="affiliate-card-badge">🔧 Local Service</span>
+        <span class="affiliate-card-icon">🏗️</span>
+        <div class="affiliate-card-title">Septic System & Installation</div>
+        <p class="affiliate-card-desc">Need a septic system installed or serviced in Concho? Text us today for a quote and we'll get you taken care of right away!</p>
+        <a href="sms:+14802017275?body=Hi! I'm interested in septic system installation or service. Can you help?" class="affiliate-link">Text for a Quote →</a>
+      </div>
+
+      <!-- Dumpster Rental -->
+      <div class="affiliate-card">
+        <span class="affiliate-card-badge">🗑️ Local Service</span>
+        <span class="affiliate-card-icon">🚛</span>
+        <div class="affiliate-card-title">Dumpster Rental</div>
+        <p class="affiliate-card-desc">Cleaning out, renovating, or hauling junk in Concho? We've got dumpster rentals available! Text us for availability and pricing.</p>
+        <a href="sms:+14802017275?body=Hi! I'm interested in renting a dumpster. Can you help?" class="affiliate-link">Text for Pricing →</a>
+      </div>
+
+      <!-- Fence Installation -->
+      <div class="affiliate-card">
+        <span class="affiliate-card-badge">🌟 Local Service</span>
+        <span class="affiliate-card-icon">🪵</span>
+        <div class="affiliate-card-title">Fence Installation</div>
+        <p class="affiliate-card-desc">Want a fence installed on your property in Concho? We can help! Text us today for a free quote on any type of fencing.</p>
+        <a href="sms:+14802017275?body=Hi! I'm interested in getting a fence installed on my property. Can you give me a quote?" class="affiliate-link">Text for a Quote →</a>
+      </div>
+
+    </div>
+
+
+  </div>
+</section>
+
+<!-- REFERRAL & AFFILIATES -->
+<section class="section referral-bg">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Earn Rewards & Save Money</div>
+    <h2 class="section-title">Referrals & <em>Affiliates</em></h2>
+    <p class="section-desc">Trusted apps and services with real rewards — click any link below to get started!</p>
+  </div>
+
+  <div class="referral-grid fade-in">
+
+    <div class="referral-card">
+      <span class="referral-icon">💳</span>
+      <div class="referral-title">Join Varo Bank — Get $150</div>
+      <p class="referral-desc">Open a Varo Bank account and we both get $150 when you qualify. Easy signup!</p>
+      <a href="https://varomoney.com/r/?r=David2718" class="referral-btn" target="_blank" rel="noopener">Get $150 →</a>
+    </div>
+
+    <div class="referral-card">
+      <span class="referral-icon">💼</span>
+      <div class="referral-title">Need Business Financing?</div>
+      <p class="referral-desc">Startup or existing business? Get $10K–$5M. No minimum credit score. Same-day funding available!</p>
+      <a href="https://go.mypartner.io/business-financing/?ref=001Qk00000JD5jvIAD" class="referral-btn" target="_blank" rel="noopener">Apply Now →</a>
+    </div>
+
+    <div class="referral-card">
+      <span class="referral-icon">₿</span>
+      <div class="referral-title">Get $200 Free Bitcoin on Coinbase</div>
+      <p class="referral-desc">Sign up for Coinbase and get up to $200 in free Bitcoin when you get started with crypto!</p>
+      <a href="https://coinbase.com/join/WB7BCNC?src=ios-link" class="referral-btn" target="_blank" rel="noopener">Claim Bitcoin →</a>
+    </div>
+
+    <div class="referral-card">
+      <span class="referral-icon">🚗</span>
+      <div class="referral-title">Best Car Insurance with OCHO</div>
+      <p class="referral-desc">Get the best rates on car insurance with OCHO — fast, easy, and affordable coverage today!</p>
+      <a href="https://go2.ocho.co/4897c0d56" class="referral-btn" target="_blank" rel="noopener">Get a Quote →</a>
+    </div>
+
+    <div class="referral-card">
+      <span class="referral-icon">📈</span>
+      <div class="referral-title">Robinhood — Get $200 Free Stocks</div>
+      <p class="referral-desc">Sign up for Robinhood and we both pick a free gift stock 🎁 worth up to $200. Start investing today!</p>
+      <a href="https://join.robinhood.com/davide3549" class="referral-btn" target="_blank" rel="noopener">Get Free Stock →</a>
+    </div>
+
+    <div class="referral-card">
+      <span class="referral-icon">📱</span>
+      <div class="referral-title">Cell Service Only $25/mo — Visible by Verizon</div>
+      <p class="referral-desc">Get reliable Verizon-powered cell service for just $25 a month. No contracts, no surprises!</p>
+      <a href="https://www.visible.com/get/?69H6NWS" class="referral-btn" target="_blank" rel="noopener">Switch Now →</a>
+    </div>
+
+
+    <div class="referral-card">
+      <span class="referral-icon">💵</span>
+      <div class="referral-title">Cash App — Get $15 Free</div>
+      <p class="referral-desc">Send money instantly with Cash App. Sign up with my referral and we both get $15 free!</p>
+      <a href="https://cash.app/$DavidEAZ" class="referral-btn" target="_blank" rel="noopener">Get $15 →</a>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ADVERTISE -->
+<section class="advertise-bg">
+  <div class="advertise-inner">
+    <div class="advertise-eyebrow">Reach Concho Customers</div>
+    <h2 class="advertise-title">Advertise Your Business<br/>on <em>Concho Dash</em></h2>
+    <p class="advertise-desc">Put your business in front of every customer in Concho. Whether you're a local shop, service provider, or individual seller — we'll get your name out there.</p>
+
+    <div class="advertise-cards">
+      <div class="advertise-card">
+        <span class="advertise-card-icon">📣</span>
+        <div class="advertise-card-title">Banner Ads</div>
+        <div class="advertise-card-desc">Your business featured at the top of the page where everyone sees it first</div>
+      </div>
+      <div class="advertise-card">
+        <span class="advertise-card-icon">🏪</span>
+        <div class="advertise-card-title">Store Listing</div>
+        <div class="advertise-card-desc">Get your business added as a pickup & delivery option for all Concho customers</div>
+      </div>
+      <div class="advertise-card">
+        <span class="advertise-card-icon">📱</span>
+        <div class="advertise-card-title">Text Promos</div>
+        <div class="advertise-card-desc">We'll blast your special offer directly to our growing customer text list</div>
+      </div>
+      <div class="advertise-card">
+        <span class="advertise-card-icon">🤝</span>
+        <div class="advertise-card-title">Partnerships</div>
+        <div class="advertise-card-desc">Custom packages for local businesses, events, and service providers</div>
+      </div>
+    </div>
+
+    <div class="advertise-cta-box">
+      <p>Interested in advertising with Concho Dash? <strong>Text us today</strong> and we'll put together a simple, affordable package that fits your budget and gets your business noticed by everyone in town.</p>
+      <a href="sms:+14802017275?body=Hi! I'm interested in advertising my business on Concho Dash. Can you tell me more?" class="advertise-btn">📱 Text Us to Advertise</a>
+    </div>
+
+    <p class="advertise-note">Affordable rates for local Concho businesses · Custom packages available · Text 480-201-7275</p>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="section membership-bg">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Save More Every Month</div>
+    <h2 class="section-title" style="color:var(--sand)">Concho Dash <em style="color:var(--rust-light)">Memberships</em></h2>
+    <p class="section-desc" style="color:rgba(245,237,214,0.65)">Choose a plan that works for you and start saving today!</p>
+  </div>
+
+  <div class="membership-grid fade-in">
+
+    <div class="membership-card">
+      <div class="membership-badge">Most Popular</div>
+      <span class="membership-icon">🤠</span>
+      <div class="membership-name">Concho Dash Pass</div>
+      <div class="membership-price">$15<span>/mo</span></div>
+      <ul class="membership-perks">
+        <li>✅ First delivery FREE every month</li>
+        <li>✅ $3 off every delivery for the rest of the month</li>
+        <li>✅ Priority order handling</li>
+        <li>✅ Exclusive member-only deals & promos</li>
+        <li>✅ Cancel anytime</li>
+      </ul>
+      <a href="sms:+14802017275?body=Hi! I'd like to sign up for the Concho Dash Pass membership for $15/month!" class="membership-btn">Sign Me Up →</a>
+    </div>
+
+    <div class="membership-card membership-card-alt">
+      <div class="membership-badge" style="background:var(--sky)">For Businesses</div>
+      <span class="membership-icon">📣</span>
+      <div class="membership-name">Business Advertising</div>
+      <div class="membership-price">$25<span>/mo</span></div>
+      <ul class="membership-perks">
+        <li>✅ Your business featured in an ad slot on the page</li>
+        <li>✅ Seen by every Concho Dash customer</li>
+        <li>✅ Linked directly to your phone or website</li>
+        <li>✅ Monthly slot rotation available</li>
+        <li>✅ Cancel anytime</li>
+      </ul>
+      <a href="sms:+14802017275?body=Hi! I'd like to sign up for the Business Advertising membership for $25/month!" class="membership-btn membership-btn-alt">Get Listed →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONCHO NEWS -->
+<span id="news"></span>
+<section class="section news-bg">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Stay in the Loop</div>
+    <h2 class="section-title">Concho <em>News</em> 🗞️</h2>
+    <p class="section-desc">The latest happenings right here in Concho, Arizona — posted live by the community!</p>
+  </div>
+
+  <!-- Pinned News -->
+  <div class="news-grid fade-in" style="max-width:900px;margin:0 auto 32px;">
+    <div class="news-card news-card-featured">
+      <div class="news-tag">🎉 Community</div>
+      <div class="news-headline">Happy Memorial Day! Party at Mellon Center & Food Truck at the Jiffy!</div>
+      <p class="news-body">Celebrate Memorial Day with your Concho neighbors! Join the party at the Mellon Community Center and don't miss the food truck 🛻 parked at the Jiffy Gas Station. Come on out and enjoy the holiday!</p>
+      <div class="news-date">Memorial Day Weekend 2026</div>
+    </div>
+    <div class="news-card">
+      <div class="news-tag">🏫 School</div>
+      <div class="news-headline">Concho Elementary School is Out for Summer!</div>
+      <p class="news-body">Concho Elementary School officially wrapped up the school year on Thursday, May 21, 2026. Wishing all students and families a wonderful and safe summer!</p>
+      <div class="news-date">May 21, 2026</div>
+    </div>
+  </div>
+
+  <!-- News Post Form -->
+  <div class="board-form-wrap fade-in" style="margin-bottom:24px;">
+    <div class="board-form-title">📰 Submit a Community News Post</div>
+    <div class="board-field-row">
+      <div class="board-field">
+        <label class="board-label">Your Name *</label>
+        <input class="board-input" id="nw-name" type="text" placeholder="First name or anonymous"/>
+      </div>
+      <div class="board-field">
+        <label class="board-label">Category *</label>
+        <select class="board-input" id="nw-category">
+          <option value="🎉 Community">🎉 Community</option>
+          <option value="🏫 School">🏫 School</option>
+          <option value="⛪ Church">⛪ Church</option>
+          <option value="🚨 Alert">🚨 Alert</option>
+          <option value="🎊 Event">🎊 Event</option>
+          <option value="📢 Announcement">📢 Announcement</option>
+          <option value="🌦️ Weather">🌦️ Weather</option>
+          <option value="📰 General">📰 General</option>
+        </select>
+      </div>
+    </div>
+    <div class="board-field">
+      <label class="board-label">Headline *</label>
+      <input class="board-input" id="nw-headline" type="text" placeholder="e.g. Road closure on Hwy 61 this weekend"/>
+    </div>
+    <div class="board-field">
+      <label class="board-label">Full Story *</label>
+      <textarea class="board-input" id="nw-body" rows="4" placeholder="Tell Concho what's happening..."></textarea>
+    </div>
+    <button class="board-submit-btn" onclick="postNews()">📰 Submit News Post →</button>
+    <p class="board-note">All posts are visible to everyone in Concho. Keep it accurate and respectful. Concho Dash reserves the right to remove any post.</p>
+  </div>
+
+  <!-- Live News Feed -->
+  <div class="board-listings-header fade-in" style="max-width:660px;">
+    <div class="board-listings-title">🗞️ Community Feed</div>
+    <button class="board-refresh-btn" onclick="loadNews()">↻ Refresh</button>
+  </div>
+  <div id="news-listings" class="board-listings fade-in" style="max-width:660px;">
+    <div class="board-loading">Loading news...</div>
+  </div>
+
+</section>
+
+<!-- CONCHO MARKETPLACE -->
+<span id="marketplace"></span>
+<section class="marketplace-bg">
+  <div class="marketplace-inner">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Buy & Sell Locally</div>
+      <h2 class="section-title">Concho <em>Marketplace</em> 🛍️</h2>
+      <p class="section-desc">Post your items for sale — fill out the form and your listing goes live instantly for all of Concho to see!</p>
+    </div>
+
+    <!-- Marketplace Post Form -->
+    <div class="board-form-wrap fade-in">
+      <div class="board-form-title">📦 Post an Item for Sale</div>
+      <div class="board-field-row">
+        <div class="board-field">
+          <label class="board-label">Your First Name *</label>
+          <input class="board-input" id="mp-name" type="text" placeholder="Jane"/>
+        </div>
+        <div class="board-field">
+          <label class="board-label">Phone or Email *</label>
+          <input class="board-input" id="mp-contact" type="text" placeholder="(928) 555-0100"/>
+        </div>
+      </div>
+      <div class="board-field">
+        <label class="board-label">Item for Sale *</label>
+        <input class="board-input" id="mp-item" type="text" placeholder="e.g. Red mountain bike, barely used"/>
+      </div>
+      <div class="board-field-row">
+        <div class="board-field">
+          <label class="board-label">Asking Price *</label>
+          <input class="board-input" id="mp-price" type="text" placeholder="e.g. $50 or Best Offer"/>
+        </div>
+        <div class="board-field">
+          <label class="board-label">Category</label>
+          <select class="board-input" id="mp-category">
+            <option value="For Sale">🏷️ For Sale</option>
+            <option value="Free">🆓 Free</option>
+            <option value="Trade">🤝 Trade / Barter</option>
+            <option value="Wanted">🔍 Wanted</option>
+          </select>
+        </div>
+      </div>
+      <div class="board-field">
+        <label class="board-label">Description (optional)</label>
+        <textarea class="board-input" id="mp-desc" rows="3" placeholder="Any extra details about the item..."></textarea>
+      </div>
+      <button class="board-submit-btn" onclick="postMarketplace()">Post My Listing →</button>
+      <p class="board-note">Posts are visible to everyone in Concho. Keep it honest and respectful. Concho Dash reserves the right to remove any listing.</p>
+    </div>
+
+    <!-- Marketplace Listings -->
+    <div class="board-listings-header fade-in">
+      <div class="board-listings-title">🛒 Current Listings</div>
+      <button class="board-refresh-btn" onclick="loadMarketplace()">↻ Refresh</button>
+    </div>
+    <div id="marketplace-listings" class="board-listings fade-in">
+      <div class="board-loading">Loading listings...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCHO CLASSIFIEDS -->
+<span id="classifieds"></span>
+<section class="classifieds-bg">
+  <div class="classifieds-inner">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Community Message Board</div>
+      <h2 class="section-title" style="color:var(--sand)">Concho <em style="color:var(--sky-light)">Classifieds</em> 📋</h2>
+      <p class="section-desc" style="color:rgba(245,237,214,0.65)">Jobs, services, announcements, lost & found, housing — post it here and let Concho know!</p>
+    </div>
+
+    <!-- Classifieds Post Form -->
+    <div class="board-form-wrap board-form-dark fade-in">
+      <div class="board-form-title" style="color:var(--sand)">📢 Post to the Community Board</div>
+      <div class="board-field-row">
+        <div class="board-field">
+          <label class="board-label" style="color:rgba(245,237,214,0.7)">Your First Name *</label>
+          <input class="board-input board-input-dark" id="cl-name" type="text" placeholder="John"/>
+        </div>
+        <div class="board-field">
+          <label class="board-label" style="color:rgba(245,237,214,0.7)">Phone or Email *</label>
+          <input class="board-input board-input-dark" id="cl-contact" type="text" placeholder="(928) 555-0100"/>
+        </div>
+      </div>
+      <div class="board-field">
+        <label class="board-label" style="color:rgba(245,237,214,0.7)">Category *</label>
+        <select class="board-input board-input-dark" id="cl-category">
+          <option value="Job / Gig">💼 Job / Gig</option>
+          <option value="Housing">🏠 Housing / Rental</option>
+          <option value="Lost & Found">🐾 Lost & Found</option>
+          <option value="Service Offered">🔧 Service Offered</option>
+          <option value="Announcement">📢 Announcement</option>
+          <option value="Looking For">🔍 Looking For</option>
+          <option value="Other">💬 Other</option>
+        </select>
+      </div>
+      <div class="board-field">
+        <label class="board-label" style="color:rgba(245,237,214,0.7)">Your Message *</label>
+        <textarea class="board-input board-input-dark" id="cl-message" rows="4" placeholder="Write your classified ad or community message here..."></textarea>
+      </div>
+      <button class="board-submit-btn board-submit-blue" onclick="postClassified()">Post to Board →</button>
+      <p class="board-note" style="color:rgba(245,237,214,0.4)">Posts are visible to everyone. Be respectful and honest. Concho Dash reserves the right to remove any post.</p>
+    </div>
+
+    <!-- Classifieds Listings -->
+    <div class="board-listings-header fade-in">
+      <div class="board-listings-title" style="color:var(--sand)">📋 Community Posts</div>
+      <button class="board-refresh-btn" onclick="loadClassifieds()">↻ Refresh</button>
+    </div>
+    <div id="classifieds-listings" class="board-listings fade-in">
+      <div class="board-loading" style="color:rgba(245,237,214,0.5)">Loading posts...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCHO DATING -->
+<span id="dating"></span>
+<section class="dating-bg">
+  <div class="dating-inner">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" style="color:rgba(233,30,140,0.8)">Find Your Match in Concho</div>
+      <h2 class="section-title" style="color:var(--sand)">Concho <em style="color:#ff70c0">Dating</em> 💕</h2>
+      <p class="section-desc" style="color:rgba(245,237,214,0.6)">Single in Concho? Create a simple profile and let your neighbors find you. Keep it friendly and respectful!</p>
+    </div>
+
+    <!-- Dating Post Form -->
+    <div class="dating-form-wrap fade-in">
+      <div class="dating-form-title">💕 Create Your Profile</div>
+      <div class="board-field-row">
+        <div class="board-field">
+          <label class="board-label" style="color:rgba(245,237,214,0.6)">First Name *</label>
+          <input class="dating-input" id="dt-name" type="text" placeholder="Your first name"/>
+        </div>
+        <div class="board-field">
+          <label class="board-label" style="color:rgba(245,237,214,0.6)">Age *</label>
+          <input class="dating-input" id="dt-age" type="number" placeholder="e.g. 28"/>
+        </div>
+      </div>
+      <div class="board-field-row">
+        <div class="board-field">
+          <label class="board-label" style="color:rgba(245,237,214,0.6)">I Am *</label>
+          <select class="dating-input" id="dt-gender">
+            <option value="Man">👨 A Man</option>
+            <option value="Woman">👩 A Woman</option>
+            <option value="Other">🌈 Other</option>
+          </select>
+        </div>
+        <div class="board-field">
+          <label class="board-label" style="color:rgba(245,237,214,0.6)">Looking For *</label>
+          <select class="dating-input" id="dt-seeking">
+            <option value="A Woman">👩 A Woman</option>
+            <option value="A Man">👨 A Man</option>
+            <option value="Anyone">💞 Anyone</option>
+          </select>
+        </div>
+      </div>
+      <label class="board-label" style="color:rgba(245,237,214,0.6)">About Me *</label>
+      <textarea class="dating-input" id="dt-bio" rows="3" placeholder="Tell people a little about yourself, your interests, what you're looking for..."></textarea>
+      <label class="board-label" style="color:rgba(245,237,214,0.6)">How to Contact You *</label>
+      <input class="dating-input" id="dt-contact" type="text" placeholder="Phone number, email, or Facebook name"/>
+      <button class="dating-submit-btn" onclick="postDating()">💕 Post My Profile →</button>
+      <p class="board-note" style="color:rgba(245,237,214,0.3)">Must be 18 or older to post. Be honest and respectful. Concho Dash reserves the right to remove any profile.</p>
+    </div>
+
+    <!-- Dating Profiles -->
+    <div class="board-listings-header fade-in">
+      <div class="board-listings-title" style="color:#ff70c0">💕 Profiles</div>
+      <button class="board-refresh-btn" style="color:#e91e8c;border-color:#e91e8c;" onclick="loadDating()">↻ Refresh</button>
+    </div>
+    <div id="dating-listings" class="board-listings fade-in">
+      <div class="board-loading" style="color:rgba(245,237,214,0.4)">Loading profiles...</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIP JAR -->
+<div class="tipjar-bg">
+  <div class="tipjar-inner">
+    <div class="tipjar-title">❤️ Support Concho Dash</div>
+    <p class="tipjar-desc">Love what we're doing for Concho? Leave us a tip and help keep your local delivery service growing! Every bit means the world to us.</p>
+    <div class="tipjar-btns">
+      <a href="https://cash.app/$DavidEAZ" class="tipjar-btn tipjar-btn-cash" target="_blank" rel="noopener">💚 Cash App</a>
+      <a href="https://venmo.com/u/crayafproducts" class="tipjar-btn tipjar-btn-venmo" target="_blank" rel="noopener">💙 Venmo</a>
+      <a href="https://paypal.me/dshawaz420" class="tipjar-btn tipjar-btn-paypal" target="_blank" rel="noopener">💛 PayPal</a>
+    </div>
+    <p class="tipjar-note">Tap any button to send a tip — thank you for supporting local! 🤠</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Concho Dash</div>
+  <div class="footer-tagline">Serving Concho, Arizona with Pride</div>
+  <div class="footer-links">
+    <a href="#stores">Stores</a>
+    <a href="#order">Place Order</a>
+    <a href="#" onclick="openInvestModal(event)">Financial Consulting</a>
+    <a href="sms:+14802017275">Text Us</a>
+  </div>
+  <p style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust-light);margin-bottom:20px;">
+    📱 Text Your Order: <a href="sms:+14802017275" style="color:var(--sand);text-decoration:none;">480-201-7275</a> NOW!
+  </p>
+  <div class="footer-copy">© 2025 Concho Dash · Concho, AZ 85924 · All rights reserved.</div>
+</footer>
+
+<!-- INVEST MODAL -->
+<div class="modal-overlay" id="investModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeInvestModal()">×</button>
+    <div class="modal-eyebrow">Financial & Investment Consulting</div>
+    <h2 class="modal-title">Put Your Money to Work — With a Proven Track Record</h2>
+    <div class="modal-body">
+      <p>
+        You don't need a big brokerage firm in Phoenix to build real wealth. Get personalized, one-on-one financial guidance from someone right here in your community — with a proven history of results.
+      </p>
+      <p>
+        Whether you're just starting out, looking to diversify your portfolio, or want to build a passive income stream that funds your lifestyle, we offer simple, no-nonsense financial consulting for a small flat fee.
+      </p>
+      <p>
+        No jargon. No sales pitches. Just clear strategy, honest advice, and accountability.
+      </p>
+    </div>
+    <div class="modal-cta-box">
+      <p>
+        <strong>Free 20-minute intro call</strong> — no obligation. Share your goals, get a sense of what's possible, and decide if it's a fit. Consulting packages start at a small flat fee.
+      </p>
+    </div>
+    <a href="sms:+14802017275?body=Hi! I'm interested in your financial consulting services." class="modal-contact-btn">
+      📱 Text to Schedule Your Free Call
+    </a>
+    <p style="text-align:center;font-size:12px;color:var(--earth-mid);margin-top:14px;">
+      Or email: <a href="mailto:daveemeraz@gmail.com" style="color:var(--sky)">daveemeraz@gmail.com</a>
+    </p>
+  </div>
+</div>
+
+<!-- PWA Install Banner -->
+<div class="pwa-banner" id="pwaBanner">
+  <div class="pwa-banner-text">
+    <strong>Add to Home Screen</strong>
+    Install Concho Dash like an app — no App Store needed!
+  </div>
+  <button class="pwa-install-btn" id="pwaInstallBtn">Install</button>
+  <button class="pwa-dismiss" onclick="dismissPWA()">×</button>
+</div>
+
+<script>
+  // ── Store selection ──
+  let selectedStore = '';
+
+  function selectStore(btn, storeName) {
+    document.querySelectorAll('.store-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedStore = storeName;
+    checkFormReady();
+  }
+
+  function selectStoreAndScroll(storeName) {
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      document.querySelectorAll('.store-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.includes(storeName.split(' ')[0]) ||
+            btn.onclick?.toString().includes(storeName)) {
+          btn.classList.add('active');
+          selectedStore = storeName;
+        }
+      });
+      // Match by text content more reliably
+      document.querySelectorAll('.store-btn:not(.disabled)').forEach(btn => {
+        const txt = btn.textContent.trim();
+        if (storeName === 'Jiffy Gas Station' && txt.includes('Jiffy')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'All American Feed Store' && txt.includes('American')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Family Dollar' && txt.includes('Family')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === "Ray's Barbecue" && txt.includes('Ray')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Scrub Hub Laundromat' && txt.includes('Scrub')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Blessed Sacrament Coffee Shop' && txt.includes('Blessed')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === "Brandon's Trash Removal Service" && txt.includes('Brandon')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Local Ride Service' && txt.includes('Rides')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Concho Post Office' && txt.includes('Post')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Mellon Center' && txt.includes('Melon')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Stash and Dash Storage' && txt.includes('Stash')) { btn.classList.add('active'); selectedStore = storeName; }
+        if (storeName === 'Local Churches' && txt.includes('Churches')) { btn.classList.add('active'); selectedStore = storeName; }
+      });
+      checkFormReady();
+    }, 600);
+  }
+
+  function checkFormReady() {
+    const consent = document.getElementById('smsConsent').checked;
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = !(selectedStore && consent);
+  }
+
+  document.getElementById('smsConsent').addEventListener('change', checkFormReady);
+
+  // ── Form submission ──
+  async function submitOrder() {
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const items   = document.getElementById('items').value.trim();
+    const notes   = document.getElementById('notes').value.trim();
+    const referral = document.getElementById('referral').value.trim();
+
+    if (!fname || !lname || !phone || !address || !items || !selectedStore) {
+      alert('Please fill in all required fields and select a store.');
+      return;
+    }
+
+    // Save to localStorage as simple customer DB
+    const customer = {
+      id: Date.now(),
+      name: `${fname} ${lname}`,
+      phone,
+      address,
+      referral,
+      createdAt: new Date().toISOString(),
+      orders: []
+    };
+
+    const order = {
+      orderId: Date.now(),
+      store: selectedStore,
+      items,
+      notes,
+      status: 'pending',
+      timestamp: new Date().toISOString()
+    };
+
+    customer.orders.push(order);
+
+    // Save customer to local DB
+    let db = JSON.parse(localStorage.getItem('conchoCustomers') || '[]');
+    const existing = db.findIndex(c => c.phone === phone);
+    if (existing > -1) {
+      db[existing].orders.push(order);
+    } else {
+      db.push(customer);
+    }
+    localStorage.setItem('conchoCustomers', JSON.stringify(db));
+
+    // ── Formspree: auto-email to daveemeraz@gmail.com ──
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    const formData = new FormData();
+    formData.append('Customer Name', `${fname} ${lname}`);
+    formData.append('Phone', phone);
+    formData.append('Delivery Address', address);
+    formData.append('Store', selectedStore);
+    formData.append('Items / Service', items);
+    formData.append('Special Notes', notes || 'None');
+    formData.append('Referred By', referral || 'None');
+    formData.append('Submitted At', new Date().toLocaleString());
+    formData.append('_subject', `New Concho Dash Order – ${fname} ${lname}`);
+
+    try {
+      const response = await fetch('https://formspree.io/f/mvzlebdk', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+      const result = await response.json();
+
+      if (result.ok) {
+        document.getElementById('formView').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+        window.scrollTo({ top: document.getElementById('order').offsetTop - 60, behavior: 'smooth' });
+      } else {
+        alert('Something went wrong. Please text us directly at 480-201-7275.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send My Order Request →';
+      }
+    } catch (err) {
+      alert('Network error. Please text your order directly to 480-201-7275.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send My Order Request →';
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('address').value = '';
+    document.getElementById('items').value = '';
+    document.getElementById('notes').value = '';
+    document.getElementById('referral').value = '';
+    document.getElementById('smsConsent').checked = false;
+    document.querySelectorAll('.store-btn').forEach(b => b.classList.remove('active'));
+    selectedStore = '';
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('formView').style.display = 'block';
+    document.getElementById('successMsg').classList.remove('show');
+  }
+
+  // ── Invest Modal ──
+  function openInvestModal(e) {
+    if (e) e.preventDefault();
+    document.getElementById('investModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeInvestModal() {
+    document.getElementById('investModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('investModal')) closeInvestModal();
+  }
+
+  // ── Scroll animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── PWA Install ──
+  let deferredPrompt;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('pwaBanner').classList.add('visible');
+  });
+
+  document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('pwaBanner').classList.remove('visible');
+    }
+  });
+
+  function dismissPWA() {
+    document.getElementById('pwaBanner').classList.remove('visible');
+  }
+
+  // ── Simple store-btn onclick fix ──
+  document.querySelectorAll('.store-btn:not(.disabled)').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.store-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const text = this.textContent.trim();
+      if (text.includes('Jiffy')) selectedStore = 'Jiffy Gas Station';
+      else if (text.includes('American')) selectedStore = 'All American Feed Store';
+      else if (text.includes('Family')) selectedStore = 'Family Dollar';
+      else if (text.includes("Ray")) selectedStore = "Ray's Barbecue";
+      else if (text.includes('Scrub')) selectedStore = 'Scrub Hub Laundromat';
+      else if (text.includes('Blessed')) selectedStore = 'Blessed Sacrament Coffee Shop';
+      else if (text.includes('Brandon')) selectedStore = "Brandon's Trash Removal Service";
+      else if (text.includes('Rides')) selectedStore = 'Local Ride Service';
+      else if (text.includes('Post')) selectedStore = 'Concho Post Office';
+      else if (text.includes('Melon')) selectedStore = 'Mellon Center';
+      else if (text.includes('Stash')) selectedStore = 'Stash and Dash Storage';
+      else if (text.includes('Churches')) selectedStore = 'Local Churches';
+      checkFormReady();
+    });
+  });
+</script>
+
+<!-- PWA Manifest (inline) -->
+<script>
+  // Create and inject manifest
+  const manifest = {
+    name: "Concho Dash",
+    short_name: "Concho Dash",
+    description: "Local delivery from your favorite Concho, AZ businesses",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#3D2B1F",
+    theme_color: "#C1440E",
+    icons: [
+      { src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%23C1440E'/><text x='50%25' y='55%25' font-size='120' text-anchor='middle' dominant-baseline='middle'>🤠</text></svg>", sizes: "192x192", type: "image/svg+xml" },
+      { src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%23C1440E'/><text x='50%25' y='55%25' font-size='320' text-anchor='middle' dominant-baseline='middle'>🤠</text></svg>", sizes: "512x512", type: "image/svg+xml" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+  const manifestURL = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = manifestURL;
+  document.head.appendChild(link);
+</script>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getDatabase, ref, push, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
+
+  // ── Firebase Config ──
+  const firebaseConfig = {
+    apiKey: "AIzaSyDiLgBeFek2acO9LIhjKzW9eBsigjS96b0",
+    authDomain: "concho-dash.firebaseapp.com",
+    databaseURL: "https://concho-dash-default-rtdb.firebaseio.com",
+    projectId: "concho-dash",
+    storageBucket: "concho-dash.firebasestorage.app",
+    messagingSenderId: "143845009606",
+    appId: "1:143845009606:web:d58a80ffce7acbead24fc7",
+    measurementId: "G-6TQ82RFB2R"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // ── Format date ──
+  function timeAgo(ts) {
+    const diff = (Date.now() - ts) / 1000;
+    if (diff < 60) return 'Just now';
+    if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+    return Math.floor(diff/86400) + 'd ago';
+  }
+
+  // ── POST MARKETPLACE ITEM ──
+  window.postMarketplace = function() {
+    const name = document.getElementById('mp-name').value.trim();
+    const contact = document.getElementById('mp-contact').value.trim();
+    const item = document.getElementById('mp-item').value.trim();
+    const price = document.getElementById('mp-price').value.trim();
+    const category = document.getElementById('mp-category').value;
+    const desc = document.getElementById('mp-desc').value.trim();
+
+    if (!name || !contact || !item || !price) {
+      alert('Please fill in your name, contact, item, and price!');
+      return;
+    }
+
+    const btn = document.querySelector('#marketplace-listings').previousElementSibling.previousElementSibling.querySelector('.board-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Posting...';
+
+    push(ref(db, 'marketplace'), {
+      name, contact, item, price, category, desc,
+      timestamp: Date.now()
+    }).then(() => {
+      document.getElementById('mp-name').value = '';
+      document.getElementById('mp-contact').value = '';
+      document.getElementById('mp-item').value = '';
+      document.getElementById('mp-price').value = '';
+      document.getElementById('mp-desc').value = '';
+      btn.disabled = false;
+      btn.textContent = 'Post My Listing →';
+      loadMarketplace();
+    }).catch(() => {
+      alert('Error posting. Please try again!');
+      btn.disabled = false;
+      btn.textContent = 'Post My Listing →';
+    });
+  };
+
+  // ── LOAD MARKETPLACE ──
+  window.loadMarketplace = function() {
+    const container = document.getElementById('marketplace-listings');
+    container.innerHTML = '<div class="board-loading">Loading listings...</div>';
+    const q = query(ref(db, 'marketplace'), orderByChild('timestamp'), limitToLast(30));
+    onValue(q, (snap) => {
+      if (!snap.exists()) {
+        container.innerHTML = '<div class="board-empty"><span class="board-empty-icon">🛍️</span>No listings yet — be the first to post!</div>';
+        return;
+      }
+      const posts = [];
+      snap.forEach(child => posts.unshift({ id: child.key, ...child.val() }));
+      container.innerHTML = posts.map(p => `
+        <div class="board-post">
+          <div class="board-post-header">
+            <div class="board-post-name">${p.name}</div>
+            <div class="board-post-tag">${p.category}</div>
+          </div>
+          <div class="board-post-item">${p.item}</div>
+          <div class="board-post-price">${p.price}</div>
+          ${p.desc ? `<div class="board-post-desc">${p.desc}</div>` : ''}
+          <div class="board-post-contact">📞 Contact: ${p.contact}</div>
+          <div class="board-post-date">${timeAgo(p.timestamp)}</div>
+        </div>
+      `).join('');
+    }, { onlyOnce: true });
+  };
+
+  // ── POST CLASSIFIED ──
+  window.postClassified = function() {
+    const name = document.getElementById('cl-name').value.trim();
+    const contact = document.getElementById('cl-contact').value.trim();
+    const category = document.getElementById('cl-category').value;
+    const message = document.getElementById('cl-message').value.trim();
+
+    if (!name || !contact || !message) {
+      alert('Please fill in your name, contact info, and message!');
+      return;
+    }
+
+    const btn = document.getElementById('classifieds-listings').previousElementSibling.previousElementSibling.querySelector('.board-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Posting...';
+
+    push(ref(db, 'classifieds'), {
+      name, contact, category, message,
+      timestamp: Date.now()
+    }).then(() => {
+      document.getElementById('cl-name').value = '';
+      document.getElementById('cl-contact').value = '';
+      document.getElementById('cl-message').value = '';
+      btn.disabled = false;
+      btn.textContent = 'Post to Board →';
+      loadClassifieds();
+    }).catch(() => {
+      alert('Error posting. Please try again!');
+      btn.disabled = false;
+      btn.textContent = 'Post to Board →';
+    });
+  };
+
+  // ── LOAD CLASSIFIEDS ──
+  window.loadClassifieds = function() {
+    const container = document.getElementById('classifieds-listings');
+    container.innerHTML = '<div class="board-loading" style="color:rgba(245,237,214,0.5)">Loading posts...</div>';
+    const q = query(ref(db, 'classifieds'), orderByChild('timestamp'), limitToLast(30));
+    onValue(q, (snap) => {
+      if (!snap.exists()) {
+        container.innerHTML = '<div class="board-empty" style="color:rgba(245,237,214,0.5)"><span class="board-empty-icon">📋</span>No posts yet — be the first!</div>';
+        return;
+      }
+      const posts = [];
+      snap.forEach(child => posts.unshift({ id: child.key, ...child.val() }));
+      container.innerHTML = posts.map(p => `
+        <div class="board-post board-post-dark">
+          <div class="board-post-header">
+            <div class="board-post-name board-post-name-dark">${p.name}</div>
+            <div class="board-post-tag board-post-tag-blue">${p.category}</div>
+          </div>
+          <div class="board-post-item board-post-item-dark">${p.message}</div>
+          <div class="board-post-contact" style="color:var(--sky-light)">📞 Contact: ${p.contact}</div>
+          <div class="board-post-date board-post-date-dark">${timeAgo(p.timestamp)}</div>
+        </div>
+      `).join('');
+    }, { onlyOnce: true });
+  };
+
+  // ── POST DATING PROFILE ──
+  window.postDating = function() {
+    const name = document.getElementById('dt-name').value.trim();
+    const age = document.getElementById('dt-age').value.trim();
+    const gender = document.getElementById('dt-gender').value;
+    const seeking = document.getElementById('dt-seeking').value;
+    const bio = document.getElementById('dt-bio').value.trim();
+    const contact = document.getElementById('dt-contact').value.trim();
+
+    if (!name || !age || !bio || !contact) {
+      alert('Please fill in all required fields!');
+      return;
+    }
+
+    if (parseInt(age) < 18) {
+      alert('You must be 18 or older to post a profile.');
+      return;
+    }
+
+    const btn = document.querySelector('.dating-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Posting...';
+
+    push(ref(db, 'dating'), {
+      name, age, gender, seeking, bio, contact,
+      timestamp: Date.now()
+    }).then(() => {
+      document.getElementById('dt-name').value = '';
+      document.getElementById('dt-age').value = '';
+      document.getElementById('dt-bio').value = '';
+      document.getElementById('dt-contact').value = '';
+      btn.disabled = false;
+      btn.textContent = '💕 Post My Profile →';
+      loadDating();
+    }).catch(() => {
+      alert('Error posting. Please try again!');
+      btn.disabled = false;
+      btn.textContent = '💕 Post My Profile →';
+    });
+  };
+
+  // ── LOAD DATING PROFILES ──
+  window.loadDating = function() {
+    const container = document.getElementById('dating-listings');
+    container.innerHTML = '<div class="board-loading" style="color:rgba(245,237,214,0.4)">Loading profiles...</div>';
+    const q = query(ref(db, 'dating'), orderByChild('timestamp'), limitToLast(30));
+    onValue(q, (snap) => {
+      if (!snap.exists()) {
+        container.innerHTML = '<div class="board-empty" style="color:rgba(245,237,214,0.4)"><span class="board-empty-icon">💕</span>No profiles yet — be the first!</div>';
+        return;
+      }
+      const posts = [];
+      snap.forEach(child => posts.unshift({ id: child.key, ...child.val() }));
+      container.innerHTML = posts.map(p => `
+        <div class="dating-post">
+          <div class="dating-post-name">${p.name}, ${p.age}</div>
+          <div class="dating-post-details">${p.gender} · Looking for ${p.seeking}</div>
+          <div class="dating-post-bio">${p.bio}</div>
+          <div class="dating-post-contact">📞 Contact: ${p.contact}</div>
+          <div class="dating-post-date">${timeAgo(p.timestamp)}</div>
+        </div>
+      `).join('');
+    }, { onlyOnce: true });
+  };
+
+  // ── POST NEWS ──
+  window.postNews = function() {
+    const name = document.getElementById('nw-name').value.trim();
+    const category = document.getElementById('nw-category').value;
+    const headline = document.getElementById('nw-headline').value.trim();
+    const body = document.getElementById('nw-body').value.trim();
+
+    if (!name || !headline || !body) {
+      alert('Please fill in your name, headline, and story!');
+      return;
+    }
+
+    const btn = document.querySelector('#news-listings').previousElementSibling.previousElementSibling.querySelector('.board-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    push(ref(db, 'news'), {
+      name, category, headline, body,
+      timestamp: Date.now()
+    }).then(() => {
+      document.getElementById('nw-name').value = '';
+      document.getElementById('nw-headline').value = '';
+      document.getElementById('nw-body').value = '';
+      btn.disabled = false;
+      btn.textContent = '📰 Submit News Post →';
+      loadNews();
+    }).catch(() => {
+      alert('Error posting. Please try again!');
+      btn.disabled = false;
+      btn.textContent = '📰 Submit News Post →';
+    });
+  };
+
+  // ── LOAD NEWS ──
+  window.loadNews = function() {
+    const container = document.getElementById('news-listings');
+    container.innerHTML = '<div class="board-loading">Loading news...</div>';
+    const q = query(ref(db, 'news'), orderByChild('timestamp'), limitToLast(20));
+    onValue(q, (snap) => {
+      if (!snap.exists()) {
+        container.innerHTML = '<div class="board-empty"><span class="board-empty-icon">🗞️</span>No community posts yet — be the first to share local news!</div>';
+        return;
+      }
+      const posts = [];
+      snap.forEach(child => posts.unshift({ id: child.key, ...child.val() }));
+      container.innerHTML = posts.map(p => `
+        <div class="board-post">
+          <div class="board-post-header">
+            <div class="board-post-name">${p.name}</div>
+            <div class="board-post-tag">${p.category}</div>
+          </div>
+          <div class="board-post-item" style="font-size:16px;font-weight:700;margin-bottom:6px;">${p.headline}</div>
+          <div class="board-post-desc">${p.body}</div>
+          <div class="board-post-date">${timeAgo(p.timestamp)}</div>
+        </div>
+      `).join('');
+    }, { onlyOnce: true });
+  };
+
+  // Auto-load boards on page load
+  loadMarketplace();
+  loadClassifieds();
+  loadDating();
+  loadNews();
+</script>
+
+</body>
+</html>
